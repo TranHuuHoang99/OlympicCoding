@@ -15,7 +15,28 @@ using namespace __gnu_pbds;
 typedef tree<int, null_type, less<int>, rb_tree_tag, tree_order_statistics_node_update> ordered_set;
 
 void solve(void) {
-
+    int a, b, c;
+    cin >> a >> b >> c;
+    if (a - b - c > 0 || (a - b - c) % 2 != 0) {
+        cout << "Impossible\n";
+        return;
+    }
+    int y = (a - b - c) / (-2);
+    int x = b - y;
+    if (x < 0) {
+        cout << "Impossible\n";
+        return;
+    }
+    int z = c - y;
+    if (z < 0) {
+        cout << "Impossible\n";
+        return;
+    }
+    if ((x == 0 && y == 0) || (y == 0 && z == 0) || (x == 0 && z == 0)) {
+        cout << "Impossible\n";
+        return;
+    }
+    cout << x << ' ' << y << ' ' << z << '\n';
 }
 signed main(void) {
     ios::sync_with_stdio(false);
