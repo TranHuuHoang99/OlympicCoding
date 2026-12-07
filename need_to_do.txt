@@ -1,32 +1,8 @@
 
-== practice rating 1500 - 2000 ==
-
-rating range : 1500 - 1800
-
-• data structures
-• bitmasks
-• dp
-• two pointers
-• binary search
-• shortest paths
-• dfs and similar & trees
-• dsu
-• sortings & strings
-• greedy & implementation
-
-=============== update every days =====================
-1940C
-847K
-1198B
-
-
 https://algomaster.io/practice/concurrency
 leetcode concurrency
 
-=============== re-solve tomorrow =========================
+=============== upsolve tomorrow =========================
 
-264A
-392B
-474B
-1221C
-396A
+2208C
+1553B
