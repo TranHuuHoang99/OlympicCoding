@@ -40,7 +40,7 @@ vector<bool> sieve(int n) {
     if (n >= 0) is_prime[0] = false;
     if (n >= 1) is_prime[1] = false;
 
-    for (long long i = 2; i * i <= n; ++i) {
+    for (long long i = 2; i <= n; ++i) {
         if (is_prime[i]) {
             // Bắt đầu từ i * i để tránh tràn số với i lớn khi dùng long long
             for (long long j = i * i; j <= n; j += i) {
