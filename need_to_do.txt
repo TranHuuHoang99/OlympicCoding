@@ -7,6 +7,3 @@ leetcode concurrency
 230B
 
 =============== unsolve problems =========================
-
-493A
-1581B
