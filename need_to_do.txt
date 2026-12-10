@@ -4,10 +4,6 @@ leetcode concurrency
 
 =============== upsolve tomorrow =========================
 
-2056B
-946C
-1174C
-
 =============== unsolve problems =========================
 
 230B

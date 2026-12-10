@@ -2,7 +2,7 @@
 **************************************************************************
     author     : hoangprodn
     email  	   : thhoang08091999@gmail.com
-    local time : 2026-12-08 06:14:18
+    local time : 2026-12-10 06:20:02
 **************************************************************************
 */
 #include <bits/stdc++.h>
@@ -17,12 +17,12 @@ typedef tree<int, null_type, less<int>, rb_tree_tag, tree_order_statistics_node_
 void solve(void) {
     int n;
     cin >> n;
-    vector<string> a(n+10);
-    vector<vector<int>> adj(n+10);
+    vector<string> a(n+2);
     for (int i = 1; i <= n; i++) {
         cin >> a[i];
         a[i] = " " + a[i];
     }
+    vector<vector<int>> adj(n+10);
     for (int i = 1; i <= n; i++) {
         for (int j = i+1; j <= n; j++) {
             if (a[i][j] == '1') {
@@ -34,6 +34,7 @@ void solve(void) {
     }
     stack<int> st;
     vector<bool> visited(n+10, false);
+    // topo sort
     auto dfs = [&](auto& self, int u) -> void {
         visited[u] = true;
         for (int v : adj[u]) {
@@ -42,10 +43,9 @@ void solve(void) {
         }
         st.push(u);
     };
-    // topo sort
-    for (int u = 1; u <= n; u++) {
-        if (visited[u]) continue;
-        dfs(dfs, u);
+    for (int i = 1; i <= n; i++) {
+        if (visited[i]) continue;
+        dfs(dfs, i);
     }
     while (!st.empty()) {
         cout << st.top() << ' ';
