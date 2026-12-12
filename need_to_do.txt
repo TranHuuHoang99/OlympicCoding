@@ -8,3 +8,6 @@ leetcode concurrency
 1864C
 
 =============== unsolve problems =========================
+
+2059C
+2272C
