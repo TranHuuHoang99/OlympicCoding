@@ -6,8 +6,7 @@ leetcode concurrency
 
 230B
 1864C
+2272C
 
 =============== unsolve problems =========================
 
-2059C
-2272C
