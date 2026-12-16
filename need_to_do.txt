@@ -4,7 +4,6 @@ leetcode concurrency
 
 =============== upsolve tomorrow =========================
 
-2272C
 
 =============== unsolve problems =========================
 
