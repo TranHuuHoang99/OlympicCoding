@@ -4,10 +4,6 @@ leetcode concurrency
 
 =============== upsolve tomorrow =========================
 
-2156C
-868C
-1139C
-1551B2
 1901C
 2158C
 
