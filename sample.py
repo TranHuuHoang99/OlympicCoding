@@ -6,16 +6,16 @@ Usage:
     python sample.py <leetcode problem ID or slug> [--force]
 
 Outputs (in the current working directory):
-    input.txt               first example test case of the problem (JSON-ish)
+    input.in               first example test case of the problem (JSON-ish)
     leetcode_<id>.cpp       C++ code: LeetCode snippet + helper types +
-                            int main() that reads input.txt via std::cin and
+                            int main() that reads input.in via std::cin and
                             prints the result as JSON-ish text.
 
 Existing leetcode_<id>.cpp is kept so your solution edits are safe; pass
---force to overwrite it. input.txt is rewritten on every run.
+--force to overwrite it. input.in is rewritten on every run.
 
 The generated program reads from std::cin, so it works with the VS Code task
-that runs:  <exe> < input.txt
+that runs:  <exe> < input.in
 """
 import json
 import os
@@ -1520,7 +1520,7 @@ inline vector<NestedInteger> buildNested(const Json &j) {
 
     cpp_name = "leetcode_%s.cpp" % qid
     cpp_path = os.path.join(out_dir, cpp_name)
-    input_path = os.path.join(out_dir, "input.txt")
+    input_path = os.path.join(out_dir, "input.in")
 
     notes = []
     if force or not os.path.exists(cpp_path):
@@ -1529,7 +1529,7 @@ inline vector<NestedInteger> buildNested(const Json &j) {
     else:
         notes.append("kept existing %s (use --force to overwrite)" % cpp_path)
 
-    # input.txt always reflects the problem that was just generated.
+    # input.in always reflects the problem that was just generated.
     with open(input_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(input_text)
 

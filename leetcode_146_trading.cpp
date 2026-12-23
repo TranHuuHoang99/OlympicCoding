@@ -222,20 +222,99 @@ private:
     struct node {
         int key;
         int value;
+        int prev;
+        int next;
+        node(int _key, int _value, int _prev, int _next) {
+            key = _key;
+            value = _value;
+            prev = _prev;
+            next = _next;
+        }
+        node(void) {
+            key = value = prev = next = -1;
+        }
     };
     int m_capacity;
-    vector<int> m_idx_store;
+    int m_head;
+    int m_tail;
+    vector<node> m_node_vec;
+    vector<int> m_idx_vec;
+    unordered_map<int,int> m_umap; // second value store the index of ring buffer
+
+    void _move2front(const int idx) {
+        if (idx < 0 || idx >= m_capacity) return;
+        if (idx == m_head) return;
+        const int p = m_node_vec[idx].prev;
+        const int n = m_node_vec[idx].next;
+        if (p != -1) m_node_vec[p].next = n;
+        if (n != -1) m_node_vec[n].prev = p;
+        if (idx == m_tail) m_tail = p;
+        m_node_vec[idx].prev = -1;
+        m_node_vec[idx].next = m_head;
+        if (m_head != -1) m_node_vec[m_head].prev = idx;
+        m_head = idx;
+    }
+
+    void _push_front(const int idx) {
+        if (idx < 0 || idx >= m_capacity) return;
+        m_node_vec[idx].prev = -1;
+        m_node_vec[idx].next = m_head;
+        if (m_head != -1) m_node_vec[m_head].prev = idx;
+        m_head = idx;
+        if (m_tail == -1) m_tail = idx;
+    }
+
+    void _shell_jacking(const int idx, const int key, const int value) {
+        if (idx < 0 || idx >= m_capacity) return;
+        m_node_vec[idx].key = key;
+        m_node_vec[idx].value = value;
+    }
 public:
-    LRUCache(int capacity) {
-        
+    LRUCache(int capacity) : m_capacity(max(0, capacity)),
+                             m_head(-1),
+                             m_tail(-1)
+    {
+        if (capacity == 0) return;
+        m_umap.reserve(capacity);
+        m_idx_vec.reserve(capacity);
+        m_node_vec.reserve(capacity);
+        for (int i = capacity-1; i >= 0; i--) {
+            m_idx_vec.emplace_back(i);
+            m_node_vec.emplace_back(node());
+        }
     }
     
     int get(int key) {
-        
+        const auto it = m_umap.find(key);
+        if (it == m_umap.end()) return -1;
+        const int idx = it->second;
+        _move2front(idx);
+        return m_node_vec[idx].value;   
     }
     
     void put(int key, int value) {
-        
+        const auto it = m_umap.find(key);
+        if (it != m_umap.end()) {
+            const int idx = it->second;
+            _shell_jacking(idx, key, value);
+            _move2front(idx);
+            return;
+        }
+        int idx = -1;
+        if (!m_idx_vec.empty()) {
+            idx = m_idx_vec.back();
+            m_idx_vec.pop_back();
+            _shell_jacking(idx, key, value);
+            _push_front(idx);
+        } else {
+            idx = m_tail;
+            if (idx < 0) return;
+            const int t_key = m_node_vec[idx].key;
+            m_umap.erase(t_key);
+            _shell_jacking(idx, key, value);
+            _move2front(idx);
+        }
+        m_umap[key] = idx;
     }
 };
 
